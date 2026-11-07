@@ -1,0 +1,16 @@
+[Unit]
+Description=N1 Lite Shell-owned backup and maintenance endpoint
+After=network.target
+OnFailure=litiaina-n1-lite-operator-recover.service
+
+[Service]
+Type=simple
+ExecStart=/opt/litiaina/n1-lite/litiaina-n1-lite-shell backup serve --config /etc/litiaina/n1-lite/backup-operator.json
+ExecStopPost=/opt/litiaina/n1-lite/litiaina-n1-lite-shell backup recover-operator --config /etc/litiaina/n1-lite/backup-operator.json
+Restart=on-failure
+UMask=0077
+KillMode=control-group
+TimeoutStopSec=360
+
+[Install]
+WantedBy=multi-user.target

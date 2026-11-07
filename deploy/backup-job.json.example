@@ -1,0 +1,25 @@
+{
+  "enabled": false,
+  "online_source": null,
+  "service": { "unit": "litiaina-n1-lite.service", "user": false },
+  "engine_config": "/opt/litiaina/n1-lite/n1_lite_config.ini",
+  "repository": "/backup/n1-lite-primary",
+  "key_file": "/etc/litiaina/n1-lite/backup.key",
+  "state_dir": "/var/lib/litiaina/n1-lite-backup",
+  "workers": 4,
+  "capture_timeout_seconds": 3600,
+  "operation_timeout_seconds": 3600,
+  "service_timeout_seconds": 330,
+  "replication_attempts": 3,
+  "keep_last": 4,
+  "max_age_seconds": 691200,
+  "replica": {
+    "repository": "replica",
+    "key_file": "/etc/litiaina/n1-lite/backup.key",
+    "url": "https://backup-host:50902",
+    "token_file": "/etc/litiaina/n1-lite/replica.token",
+    "ca_file": "/etc/litiaina/n1-lite/backup-ca.pem",
+    "allow_plaintext": false,
+    "keep_last": 8
+  }
+}
